@@ -1,0 +1,19 @@
+{
+  "name": "union-election-cms",
+  "version": "1.0.0",
+  "description": "Union Parishad Election Candidate Bilingual Website & Section-by-Section Admin CMS",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "multer": "^2.0.0",
+    "pg": "^8.16.0"
+  }
+}

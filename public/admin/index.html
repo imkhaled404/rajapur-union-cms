@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>অ্যাডমিন প্যানেল — ইউনিয়ন নির্বাচন CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="/uploads/campaign/symbol-paddy.jpg" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <div id="loginView" class="login-wrap hidden">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-badge">UP</div>
+        <div>
+          <h1>অ্যাডমিন লগইন</h1>
+          <p class="login-sub">ওয়েবসাইটের প্রতিটি সেকশন নিয়ন্ত্রণ করুন</p>
+        </div>
+      </div>
+      <div id="loginError" class="hidden" style="margin-bottom:14px;padding:10px 13px;border-radius:10px;background:#fdecec;color:#c81e1e;font-size:0.9rem;"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUser">ইউজারনেম অথবা ইমেইল</label>
+          <input id="loginUser" name="username" type="text" required autocomplete="username" placeholder="admin" />
+        </div>
+        <div class="field">
+          <label for="loginPass">পাসওয়ার্ড</label>
+          <input id="loginPass" name="password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">লগইন করুন &rarr;</button>
+      </form>
+      <div class="login-hint">
+        ডিফল্ট লগইন: ইউজারনেম <strong>admin</strong> / পাসওয়ার্ড <strong>admin123</strong>
+      </div>
+      <a class="login-back" href="/">&larr; ওয়েবসাইটে ফিরে যান</a>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Shell -->
+  <div id="adminApp" class="admin-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sb-head">
+        <p class="sb-title" id="sbCandidateName">অ্যাডমিন প্যানেল</p>
+        <p class="sb-sub">সেকশন ভিত্তিক কনটেন্ট ম্যানেজার</p>
+      </div>
+      <nav class="sb-nav" id="sidebarNav">
+        <button class="sb-btn active" data-tab="dashboard">📊 ড্যাশবোর্ড</button>
+
+        <div class="sb-group">ওয়েবসাইট সেকশনসমূহ</div>
+        <button class="sb-btn" data-tab="hero">১. হিরো ও প্রতীক</button>
+        <button class="sb-btn" data-tab="bio">২. আমার পরিচয় ও তথ্য</button>
+        <button class="sb-btn" data-tab="promises">৩. আমার প্রতিশ্রুতি</button>
+        <button class="sb-btn" data-tab="posts">৪. কার্যক্রম ও খবর</button>
+        <button class="sb-btn" data-tab="gallery">৫. ছবি ও ভিডিও গ্যালারি</button>
+        <button class="sb-btn" data-tab="contact">৬. যোগাযোগ ও ফুটার</button>
+
+        <div class="sb-group">ইনবক্স ও সেটিংস</div>
+        <button class="sb-btn" data-tab="messages">
+          <span>✉️ জনগণের বার্তা</span>
+          <span id="unreadBadge" class="sb-badge hidden">0</span>
+        </button>
+        <button class="sb-btn" data-tab="theme">🎨 থিম, রঙ ও দৃশ্যমানতা</button>
+        <button class="sb-btn" data-tab="account">🔐 অ্যাকাউন্ট ও ব্যাকআপ</button>
+      </nav>
+      <div class="sb-foot">
+        <a class="sb-live-link" href="/" target="_blank" rel="noopener">লাইভ ওয়েবসাইট দেখুন &nearr;</a>
+        <button id="logoutBtn" class="sb-logout" type="button">লগআউট</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle" type="button" aria-label="Menu">☰</button>
+          <h2 id="pageHeading">ড্যাশবোর্ড</h2>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-secondary btn-sm" href="/" target="_blank" rel="noopener">বাংলা সাইট &nearr;</a>
+          <a class="btn btn-secondary btn-sm" href="/en" target="_blank" rel="noopener">English Site &nearr;</a>
+        </div>
+      </header>
+
+      <main class="content" id="tabContainer"></main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>
